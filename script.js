@@ -1,65 +1,70 @@
-const products = [
+const productos = [
   {
     id: 1,
     name: "Banana",
     brand: "Ecuador",
     price: 500,
-    imageURL: "./Banana.png"
+    imageURL: "https://upload.wikimedia.org/wikipedia/commons/9/9b/Cavendish_Banana_DS.jpg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
   },
   {
     id: 2,
     name: "Manzana",
     brand: "Argentina",
     price: 400,
-    imageURL: "./Manzana.png"
+    imageURL: "https://waapple.org/wp-content/uploads/2021/06/Untitled-design-20-e1745534545813-658x677.png"
   },
   {
     id: 3,
     name: "Naranja",
     brand: "Brasil",
     price: 450,
-    imageURL: "./Naranja.png"
+    imageURL: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqrSmiW7M7kaQY3imMTegYB6ahY_Yo28oJfcMaRW_KJC4NcPXXc3Awwhw&s=10"
   }
 ];
 
+function tarjeta(producto){
+const card = document.createElement("DIV");
 
-function cardProduct(product){
-const card = document.createElement("div");
+card.id = producto.id;
 
-card.id = "producto-card";
-
-
-
-const name = document.createElement("h2"); 
-name.textContent = product.name
+const name = document.createElement("H1");
+name.textContent = producto.name;
 card.appendChild(name);
 
-const brand = document.createElement("p");
-brand.textContent = `Marca: ${product.brand}`
-card.appendChild(brand);
+const brand = document.createElement("P");
+brand.textContent = producto.brand;
+card.appendChild(brand)
 
-const price = document.createElement("p");
-price.textContent = `Precio: $${product.price}`
+const price = document.createElement("P")
+price.textContent = producto.price;
 card.appendChild(price);
 
-const img = document.createElement("img");
-img.src = product.imageURL;
-img.alt = product.name;
-img.style.width = "50px"
-card.appendChild(img)
+const img = document.createElement("IMG");
+img.src = producto.imageURL;
+img.alt = producto.name;
+img.style.width = "40px"
+card.appendChild(img);
+
+
+card.style.border = "1px solid #999";
+card.style.borderRadius = "10px";
+card.style.width = "150px";
+card.style.padding = "10px";
+card.style.margin = "5px"
+
+
 
 return card;
 }
+document.body.style.display = "flex"
+document.body.style.justifyContent = "center"
 
 
 
-
-
-for(let i = 0 ; i<products.length ; i++){
-    const product = products[i];
+for(let i = 0 ; i<productos.length ; i++){
+    const producto = productos[i];
 
     
-
-    const card = cardProduct(product);
-    document.body.appendChild(card);
+    const nuevaTarjeta = tarjeta(producto);
+    document.body.appendChild(nuevaTarjeta);
 }
