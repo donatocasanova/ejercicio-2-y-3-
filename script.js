@@ -60,11 +60,21 @@ document.body.style.display = "flex"
 document.body.style.justifyContent = "center"
 
 
+function cargarListaProductos(lista) {
 
-for(let i = 0 ; i<productos.length ; i++){
-    const producto = productos[i];
+  const contenedor = document.createElement("DIV");
+  contenedor.id = "lista-productos";
+  
+  contenedor.style.display = "flex";
+  contenedor.style.justifyContent = "center";
 
-    
-    const nuevaTarjeta = tarjeta(producto);
-    document.body.appendChild(nuevaTarjeta);
+  for (let i = 0; i < lista.length; i++) {
+    const nuevaTarjeta = tarjeta(lista[i]);
+    contenedor.appendChild(nuevaTarjeta);
+  }
+
+  document.body.appendChild(contenedor);
 }
+
+
+cargarListaProductos(productos);
